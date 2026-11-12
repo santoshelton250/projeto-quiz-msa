@@ -34,8 +34,20 @@ de multipla escolha, figuras das partituras e relatorio de desempenho em PDF.
 ## Estrutura do projeto
 
 ```
-quiz.py                  # aplicacao Streamlit (consome dados/questoes.json)
+quiz.py                  # ponto de entrada / roteador (Streamlit)
 extrator.py              # gera dados/questoes.json + figuras (offline)
+app/
+    config.py            # caminhos e constantes de layout
+    services/            # regras de negocio (sem Streamlit)
+        simulados.py     # sorteio/distribuicao das questoes do simulado
+        pdf.py           # geracao do relatorio em PDF (fpdf2)
+        imagens.py       # redimensionamento/nitidez das figuras (PIL)
+    ui/                  # camada de interface (Streamlit)
+        estado.py        # estado da sessao (session_state)
+        seguranca.py     # senha do instrutor + detector de troca de aba
+        inicio.py        # tela inicial + area do instrutor (simulado)
+        quiz.py          # renderizacao das questoes e respostas
+        relatorio.py     # relatorio de desempenho + tela encerrada
 requirements.txt
 dados/
     questoes.json        # banco de questoes (fonte da verdade)

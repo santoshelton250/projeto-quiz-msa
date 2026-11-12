@@ -6,13 +6,12 @@ Funcoes puras de manipulacao de imagem (PIL), sem dependencia de Streamlit.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Union
 
 from PIL import Image, ImageEnhance, ImageOps
 
 
 def preparar_imagem(
-    caminho: Union[str, Path], largura_maxima: int, altura_maxima: int
+    caminho: str | Path, largura_maxima: int, altura_maxima: int
 ) -> Image.Image:
     """Abre, melhora a nitidez e redimensiona uma figura (retorna PIL.Image).
 
